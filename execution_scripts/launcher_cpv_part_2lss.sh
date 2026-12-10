@@ -27,7 +27,18 @@ start_lr=${START_LR:-1e-4}
 num_epochs=${NUM_EPOCHS:-50}
 # WEIGHT_MODE remains an alias for older commands.
 data_variant=${DATA_VARIANT:-${WEIGHT_MODE:-fullweight}}
-if [[ "${data_variant}" == SR_2lss || "${data_variant}" == SR_2lss_extended || "${data_variant}" == SR_2lss_1tau || "${data_variant}" == SR_3l ]]; then
+# new_SR_* variants: CPV_new_reco ntuples from produce_ntuples_train_tth_cpv.py
+# (<region>/<era>/TTH_ctcvcp*_cp_{even,odd}.root) with the configs in data/config.
+new_reco_region=""
+case "${data_variant}" in
+    new_SR_2lss|new_SR_2lss_extended) new_reco_region=2lss ;;
+    new_SR_2lss_1tau) new_reco_region=2lss1tau ;;
+    new_SR_3l) new_reco_region=3l ;;
+esac
+if [[ -n "${new_reco_region}" ]]; then
+    DATADIR=${DATADIR:-/work/abelvede/multilepton-analysis/neuralnetwork/snapshots/CPV_new_reco/${new_reco_region}}
+    results_group=new_reco
+elif [[ "${data_variant}" == SR_2lss || "${data_variant}" == SR_2lss_extended || "${data_variant}" == SR_2lss_1tau || "${data_variant}" == SR_3l ]]; then
     if [[ "${data_variant}" == SR_3l ]]; then
         DATADIR=${DATADIR:-${WEAVER_DIR}/Giorgio_ntuples/SR_3l}
     elif [[ "${data_variant}" == SR_2lss_1tau ]]; then
@@ -41,11 +52,15 @@ else
     results_group=first_setup
 fi
 case "${data_variant}" in
-    SR_2lss) default_data_config=data/configs_2l/cpv_part_2lss_SR.yaml ;;
-    SR_2lss_extended) default_data_config=data/configs_2l/cpv_part_2lss_SR_extended.yaml ;;
-    SR_2lss_1tau) default_data_config=data/configs_2l_1tau/cpv_part_2lss_1tau_SR.yaml ;;
-    SR_3l) default_data_config=data/configs_3l/cpv_part_3l_SR.yaml ;;
-    *) default_data_config=data/configs_2l/cpv_part_2lss_${data_variant}.yaml ;;
+    SR_2lss) default_data_config=data/giorgio_config/configs_2l/cpv_part_2lss_SR.yaml ;;
+    SR_2lss_extended) default_data_config=data/giorgio_config/configs_2l/cpv_part_2lss_SR_extended.yaml ;;
+    SR_2lss_1tau) default_data_config=data/giorgio_config/configs_2l_1tau/cpv_part_2lss_1tau_SR.yaml ;;
+    SR_3l) default_data_config=data/giorgio_config/configs_3l/cpv_part_3l_SR.yaml ;;
+    new_SR_2lss) default_data_config=data/config/cpv_part_2lss_SR.yaml ;;
+    new_SR_2lss_extended) default_data_config=data/config/cpv_part_2lss_SR_extended.yaml ;;
+    new_SR_2lss_1tau) default_data_config=data/config/cpv_part_2lss_1tau_SR.yaml ;;
+    new_SR_3l) default_data_config=data/config/cpv_part_3l_SR.yaml ;;
+    *) default_data_config=data/giorgio_config/configs_2l/cpv_part_2lss_${data_variant}.yaml ;;
 esac
 data_config=${DATA_CONFIG:-${default_data_config}}
 loss_tag=${LOSS_TAG:-classbalancedloss}
@@ -85,7 +100,7 @@ esac
 
 if [[ ! -f "${data_config}" ]]; then
     echo "Data config not found: ${data_config}" >&2
-    echo "Use DATA_VARIANT=fullweight, DATA_VARIANT=fullweight_2024, DATA_VARIANT=SR_2lss, DATA_VARIANT=SR_2lss_extended, DATA_VARIANT=SR_2lss_1tau, DATA_VARIANT=SR_3l, or set DATA_CONFIG explicitly." >&2
+    echo "Use DATA_VARIANT=fullweight, DATA_VARIANT=fullweight_2024, DATA_VARIANT=SR_2lss, DATA_VARIANT=SR_2lss_extended, DATA_VARIANT=SR_2lss_1tau, DATA_VARIANT=SR_3l, DATA_VARIANT=new_SR_2lss, DATA_VARIANT=new_SR_2lss_extended, DATA_VARIANT=new_SR_2lss_1tau, DATA_VARIANT=new_SR_3l, or set DATA_CONFIG explicitly." >&2
     exit 1
 fi
 
@@ -98,9 +113,9 @@ lr_tag=$(printf "%.12g" "${start_lr}")
 lr_tag=${lr_tag//./p}
 lr_tag=${lr_tag//-/m}
 lr_tag=${lr_tag//+/p}
-if [[ "${data_variant}" == SR_3l ]]; then
+if [[ "${data_variant}" == SR_3l || "${data_variant}" == new_SR_3l ]]; then
     project_name=cpv_part_3l
-elif [[ "${data_variant}" == SR_2lss_1tau ]]; then
+elif [[ "${data_variant}" == SR_2lss_1tau || "${data_variant}" == new_SR_2lss_1tau ]]; then
     project_name=cpv_part_2lss1tau
 else
     project_name=cpv_part_2lss
@@ -110,7 +125,23 @@ result_dir=result/${project_name}/${results_group}/${training_name}
 
 mkdir -p "${result_dir}" logs_full_model
 
-if [[ "${data_variant}" == SR_2lss || "${data_variant}" == SR_2lss_extended || "${data_variant}" == SR_2lss_1tau || "${data_variant}" == SR_3l ]]; then
+if [[ -n "${new_reco_region}" ]]; then
+    # One file per era and class; cp_label and eraFlag are stored branches.
+    # NEW_RECO_ERAS restricts the eras, e.g. NEW_RECO_ERAS="2022 2022EE 2023 2023BPix".
+    read -r -a new_reco_eras <<< "${NEW_RECO_ERAS:-2022 2022EE 2023 2023BPix 2024}"
+    data_files=()
+    for class_name in cp_even cp_odd; do
+        for era in "${new_reco_eras[@]}"; do
+            era_glob="${DATADIR}/${era}/TTH_ctcvcp*_${class_name}.root"
+            if ! compgen -G "${era_glob}" > /dev/null; then
+                echo "No ${class_name} file for era ${era}: ${era_glob}" >&2
+                exit 1
+            fi
+            data_files+=("${class_name}:${era_glob}")
+        done
+    done
+    train_command=(python weaver/train.py)
+elif [[ "${data_variant}" == SR_2lss || "${data_variant}" == SR_2lss_extended || "${data_variant}" == SR_2lss_1tau || "${data_variant}" == SR_3l ]]; then
     source_dir=$(realpath -e "${DATADIR}")
     shopt -s nullglob
     source_files=("${source_dir}"/TTH_ctcvcp*__*.root)
