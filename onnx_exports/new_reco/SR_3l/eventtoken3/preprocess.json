@@ -1,0 +1,477 @@
+{
+  "output_names": [
+    "is_cp_even",
+    "is_cp_odd"
+  ],
+  "input_names": [
+    "jet_features",
+    "jet_vectors",
+    "jet_mask",
+    "lep_features",
+    "lep_vectors",
+    "lep_mask",
+    "event_features",
+    "loss_weight"
+  ],
+  "jet_features": {
+    "var_names": [
+      "jet_logpt",
+      "jet_logenergy",
+      "jet_eta",
+      "jet_no_btag",
+      "jet_loose_btag",
+      "jet_medium_btag",
+      "jet_tight_btag",
+      "jet_from_hadtop"
+    ],
+    "var_infos": {
+      "jet_logpt": {
+        "median": 4,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "jet_logenergy": {
+        "median": 4,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "jet_eta": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_no_btag": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_loose_btag": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_medium_btag": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_tight_btag": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_from_hadtop": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 6
+  },
+  "jet_vectors": {
+    "var_names": [
+      "jet_px",
+      "jet_py",
+      "jet_pz",
+      "jet_energy"
+    ],
+    "var_infos": {
+      "jet_px": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_py": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_pz": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "jet_energy": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 6
+  },
+  "jet_mask": {
+    "var_names": [
+      "jet_mask"
+    ],
+    "var_infos": {
+      "jet_mask": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 6
+  },
+  "lep_features": {
+    "var_names": [
+      "lep_logpt",
+      "lep_logenergy",
+      "lep_eta",
+      "lep_pdgid_scaled",
+      "lep_is_met"
+    ],
+    "var_infos": {
+      "lep_logpt": {
+        "median": 4,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "lep_logenergy": {
+        "median": 4,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "lep_eta": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "lep_pdgid_scaled": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "lep_is_met": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 4
+  },
+  "lep_vectors": {
+    "var_names": [
+      "lep_px",
+      "lep_py",
+      "lep_pz",
+      "lep_energy"
+    ],
+    "var_infos": {
+      "lep_px": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "lep_py": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "lep_pz": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "lep_energy": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 4
+  },
+  "lep_mask": {
+    "var_names": [
+      "lep_mask"
+    ],
+    "var_infos": {
+      "lep_mask": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 4
+  },
+  "event_features": {
+    "var_names": [
+      "dEtaL0L1_BBframe",
+      "dEtaB1B2_LLframe",
+      "dPhiL0L1_BBframe",
+      "dPhiB1B2_LLframe",
+      "dEtaBB",
+      "dEtaL0L2_BBframe",
+      "dEtaL1L2_BBframe",
+      "dPhiL0L2_BBframe",
+      "dPhiL1L2_BBframe",
+      "dRlep01",
+      "dRlep12",
+      "dRlep20",
+      "b1_ttH",
+      "b2_ttH",
+      "b3_ttH",
+      "b4_ttH",
+      "era_is_2022",
+      "era_is_2022EE",
+      "era_is_2023",
+      "era_is_2023BPix",
+      "era_is_2024"
+    ],
+    "var_infos": {
+      "dEtaL0L1_BBframe": {
+        "median": 0.2604794204235077,
+        "norm_factor": 0.010074503023146221,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dEtaB1B2_LLframe": {
+        "median": 0.29190659523010254,
+        "norm_factor": 0.010071314312419892,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dPhiL0L1_BBframe": {
+        "median": 0.5707106590270996,
+        "norm_factor": 0.010043114017980947,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dPhiB1B2_LLframe": {
+        "median": 0.5597753524780273,
+        "norm_factor": 0.010044217119410266,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dEtaBB": {
+        "median": 0.485626220703125,
+        "norm_factor": 0.010051703326283112,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dEtaL0L2_BBframe": {
+        "median": 0.27874261140823364,
+        "norm_factor": 0.010072649730407533,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dEtaL1L2_BBframe": {
+        "median": 0.297159343957901,
+        "norm_factor": 0.010070781547094163,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dPhiL0L2_BBframe": {
+        "median": 0.4947493076324463,
+        "norm_factor": 0.010050781643843872,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dPhiL1L2_BBframe": {
+        "median": 0.4764825105667114,
+        "norm_factor": 0.010052627261863394,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dRlep01": {
+        "median": 2.1543290615081787,
+        "norm_factor": 0.81383394140083,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dRlep12": {
+        "median": 1.8596982955932617,
+        "norm_factor": 0.9833213220844901,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "dRlep20": {
+        "median": 1.9838039875030518,
+        "norm_factor": 0.923279067287175,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "b1_ttH": {
+        "median": -0.9919496178627014,
+        "norm_factor": 0.010203243469296248,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "b2_ttH": {
+        "median": -0.8339583277702332,
+        "norm_factor": 0.010186822071719434,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "b3_ttH": {
+        "median": -0.8505808711051941,
+        "norm_factor": 0.010188547307516402,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "b4_ttH": {
+        "median": -0.5498208403587341,
+        "norm_factor": 0.010157421840527647,
+        "replace_inf_value": 0,
+        "lower_bound": -5,
+        "upper_bound": 5,
+        "pad": 0
+      },
+      "era_is_2022": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "era_is_2022EE": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "era_is_2023": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "era_is_2023BPix": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      },
+      "era_is_2024": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 1
+  },
+  "loss_weight": {
+    "var_names": [
+      "loss_weight"
+    ],
+    "var_infos": {
+      "loss_weight": {
+        "median": 0,
+        "norm_factor": 1,
+        "replace_inf_value": 0,
+        "lower_bound": -1e+32,
+        "upper_bound": 1e+32,
+        "pad": 0
+      }
+    },
+    "var_length": 1
+  }
+}
